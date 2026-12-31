@@ -1,0 +1,26 @@
+# Movie Ticket
+
+age = int(input("Enter your age: "))
+ticket_type = input("Enter ticket type (regular or VIP): ").strip().lower()
+
+# Check for valid age first
+if age < 0:
+    print("Invalid age")
+elif age < 5:
+    print("Final price: ₹0 (Free)")
+else:
+    # Determine base price by age group
+    if age <= 17:
+        base_price = 100
+    elif age <= 59:
+        base_price = 250
+    else:
+        base_price = 150
+
+    # Calculate final price based on ticket type
+    if ticket_type == "regular":
+        print(f"Final price: ₹{base_price}")
+    elif ticket_type == "vip":
+        print(f"Final price: ₹{base_price * 2}")
+    else:
+        print("Invalid ticket type")
